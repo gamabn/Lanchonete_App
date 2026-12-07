@@ -12,7 +12,7 @@ import { MdFileUpload } from "react-icons/md";
 import Image from "next/image";
 import { toast } from "react-toastify";
 import api from "@/app/util/api";
-import { Loader } from "lucide-react";
+import { EyeOff, Eye, Loader } from "lucide-react";
 
 const schema = z
   .object({
@@ -46,6 +46,8 @@ export default function Cadastro() {
   const [image, setImage] = useState<File | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
+  const [visible, setVisible] = useState<Boolean>(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const router = useRouter();
   const {
@@ -219,26 +221,44 @@ export default function Cadastro() {
 
           <div className="flex flex-col gap-2">
             <label className="mb-1 text-lg font-medium">Senha</label>
-            <Input
-              placeholder={"Digite a senha"}
-              type="password"
-              name="password"
-              register={register}
-              error={errors.password?.message}
-              rules={{ required: true }}
-            />
+            <div className="relative">
+              <Input
+                placeholder={"Digite a senha"}
+                type={showPassword ? "text" : "password"}
+                name="password"
+                register={register}
+                error={errors.password?.message}
+                rules={{ required: true }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-2.5 text-gray-500"
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2">
             <label className="mb-1 text-lg font-medium">Confirmar Senha</label>
-            <Input
-              placeholder={"Confirme a senha"}
-              type="password"
-              name="confirmPassword"
-              register={register}
-              error={errors.confirmPassword?.message}
-              rules={{ required: true }}
-            />
+            <div className="relative">
+              <Input
+                placeholder={"Confirme a senha"}
+                type={visible ? "text" : "password"}
+                name="confirmPassword"
+                register={register}
+                error={errors.confirmPassword?.message}
+                rules={{ required: true }}
+              />
+              <button
+                type="button"
+                onClick={() => setVisible(!visible)}
+                className="absolute right-3 top-2.5 text-gray-500"
+              >
+                {visible ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2 mt-4">

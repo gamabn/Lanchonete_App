@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useContext, useRef, useState } from "react";
 import { Context } from "@/app/Context";
-import { Loader } from "lucide-react";
+import { Loader, Eye, EyeOff } from "lucide-react";
 import { InstallAppButton } from "../installButton";
 
 export function LoginForm() {
@@ -13,6 +13,7 @@ export function LoginForm() {
   const submitting = useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -69,12 +70,21 @@ export function LoginForm() {
 
       <div className="flex flex-col gap-2">
         <label>Senha</label>
-        <input
-          type="password"
-          name="password"
-          required
-          className="border p-2 rounded-xl"
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            name="password"
+            required
+            className="border p-2 rounded-xl w-full flex-1"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-2.5 text-gray-500"
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+        </div>
       </div>
 
       <button
