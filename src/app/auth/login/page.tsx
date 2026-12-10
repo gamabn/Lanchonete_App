@@ -12,7 +12,7 @@ export default function Login() {
         className="rounded-full"
       />
 
-      <div className="flex items-center justify-center mt-3 p-3">
+      <div className="flex w-full items-center justify-center mt-3 ">
         <LoginForm />
       </div>
     </div>

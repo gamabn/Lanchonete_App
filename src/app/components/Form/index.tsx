@@ -64,7 +64,7 @@ export function LoginForm() {
           type="email"
           name="email"
           required
-          className="border p-2 rounded-xl"
+          className="border p-2 rounded-xl w-full flex-1"
         />
       </div>
 
