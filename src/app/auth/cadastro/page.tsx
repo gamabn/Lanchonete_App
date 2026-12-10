@@ -265,7 +265,7 @@ export default function Cadastro() {
             <button
               type="submit"
               disabled={loading}
-              className="bg-blue-500 p-2 flex items-center justify-center h-11 rounded-xl text-white font-bold"
+              className="bg-blue-500 p-2 flex items-center justify-center h-11 text-lg rounded-xl text-white font-bold"
             >
               {loading ? (
                 <Loader size={18} className="animate-spin " />

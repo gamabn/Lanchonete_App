@@ -90,7 +90,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="bg-blue-500 p-2 rounded-xl text-white disabled:bg-blue-300"
+        className="bg-blue-500 p-2 h-11 rounded-xl text-white text-lg disabled:bg-blue-300"
       >
         {loading ? "Carregando..." : "Entrar"}
       </button>
